@@ -60,7 +60,7 @@ export default function UnitSelector(props: Props) {
         type='number'
         size='small'
         value={value}
-        InputProps={{ inputProps: { min: 0, max: 99 } }}
+        slotProps={{ htmlInput: { min: 0, max: 99 } }}
         onChange={handleChange}
         onFocus={() => !value && setValue('')}
         onBlur={() => !value && setValue('')}

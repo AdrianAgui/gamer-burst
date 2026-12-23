@@ -14,7 +14,7 @@ export default function YoutubeVideo(props: Props) {
   const fetchVideos = async () => {
     try {
       const response = await axios.get(
-        'https://youtube.googleapis.com/youtube/v3/search?part=witcher&key=AIzaSyApe00DHhCQ3krQOf7Zo_A5AQupsxIBSaU'
+        'https://youtube.googleapis.com/youtube/v3/search?part=witcher&key=AIzaSyApe00DHhCQ3krQOf7Zo_A5AQupsxIBSaU',
       )
       console.log(response)
     } catch (err) {

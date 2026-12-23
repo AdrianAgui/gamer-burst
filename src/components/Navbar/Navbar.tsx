@@ -10,7 +10,7 @@ export default function Navbar() {
       <Toolbar sx={{ justifyContent: 'space-between' }}>
         <Logo />
         <Searcher />
-        <Box display='flex'>
+        <Box sx={{ display: 'flex' }}>
           <ToggleColorMode />
           <Drawer />
         </Box>

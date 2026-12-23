@@ -1,6 +1,6 @@
 import CartContext from '@/context/cart.context'
 import { useContext, useEffect } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Outlet } from 'react-router'
 import Navbar from './components/Navbar/Navbar'
 import { CartContextType } from './context/types'
 import { LocalStorageType } from './utils/constants'

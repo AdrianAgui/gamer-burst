@@ -1,8 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;600;700;900&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@theme {
+  --font-worksans: 'Work Sans';
+  --breakpoint-xs: 475px;
+}
 
 .units-selector input[type='number'] {
   width: 30px;

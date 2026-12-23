@@ -3,7 +3,7 @@ import DetailHeader from '@/components/Detail/DetailHeader/DetailHeader'
 import Tags from '@/components/Detail/Tags/Tags'
 import Loader from '@/components/Loader/Loader'
 import { Box, Container } from '@mui/material'
-import { useParams } from 'react-router-dom'
+import { useParams } from 'react-router'
 import useFetchGameInfo from '../../hooks/useFetchGameInfo'
 
 export default function Detail() {

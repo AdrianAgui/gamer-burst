@@ -4,7 +4,7 @@ import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import CardMedia from '@mui/material/CardMedia'
 import Typography from '@mui/material/Typography'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import UnitSelector from '../UnitSelector/UnitSelector'
 
 interface Props {
@@ -32,14 +32,18 @@ export default function GameCard(props: Props) {
             <Typography
               variant='h5'
               component='div'
-              className='w-100 overflow-hidden whitespace-nowrap text-ellipsis hover:underline hover:font-semibold'
+              className='w-full overflow-hidden whitespace-nowrap text-ellipsis hover:underline hover:font-semibold'
             >
               {props.name}
             </Typography>
             <Box component='div' className='flex justify-between items-center mt-3'>
               <Box component='div'>{props.rating}⭐</Box>
               <UnitSelector id={props.id} name={props.name} price={props.price} />
-              <Typography variant='h5' component='div' display='flex' justifyContent='end' fontWeight='bold'>
+              <Typography
+                variant='h5'
+                component='div'
+                sx={{ display: 'flex', justifyContent: 'end', fontWeight: 'bold' }}
+              >
                 {formatPrice(props.price)}€
               </Typography>
             </Box>

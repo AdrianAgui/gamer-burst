@@ -8,7 +8,7 @@ import { useContext, useRef } from 'react'
 export default function Searcher() {
   const { setQuery } = useContext(QueryContext) as QueryContextType
 
-  const searchRef = useRef()
+  const searchRef = useRef<HTMLInputElement>(null)
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     event.preventDefault()

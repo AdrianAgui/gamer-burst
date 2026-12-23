@@ -36,11 +36,11 @@ export default function Drawer() {
   }
 
   const list = () => (
-    <Box width={350} role='presentation'>
+    <Box sx={{ width: 350 }} role='presentation'>
       <List>
         <ListItem key={'close'} sx={{ justifyContent: 'space-between', pr: 1 }}>
           <ShoppingCartIcon className='mr-2' />
-          <ListItemText primary={'Cart'} primaryTypographyProps={{ fontSize: 24 }} />
+          <ListItemText primary={'Cart'} slotProps={{ primary: { sx: { fontSize: 24 } } }} />
           <IconButton onClick={toggleDrawer(false)} aria-label='close drawer'>
             <CloseIcon />
           </IconButton>
@@ -51,7 +51,10 @@ export default function Drawer() {
 
       {cartContext.games.map((game: CartGame, index) => (
         <ListItem key={index} sx={{ justifyContent: 'space-between' }}>
-          <ListItemText primary={cartLineText(game.name, game.quantity)} primaryTypographyProps={{ fontSize: 14 }} />
+          <ListItemText
+            primary={cartLineText(game.name, game.quantity)}
+            slotProps={{ primary: { sx: { fontSize: 14 } } }}
+          />
           <IconButton onClick={() => withdraw(game.id)}>
             <DeleteIcon />
           </IconButton>

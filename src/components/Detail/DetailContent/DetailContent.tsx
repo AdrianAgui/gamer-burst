@@ -12,12 +12,12 @@ interface Props {
 export default function DetailContent(props: Props) {
   return (
     <Box component='main' className='flex flex-col lg:flex-row w-full mt-4 sm:mt-10'>
-      <Box component='section' className='w-100 lg:w-7/12'>
+      <Box component='section' className='w-full lg:w-7/12'>
         <YoutubeVideo slug={props.slug} name={props.name} />
         {/* generos / metacritic score / esrb rating */}
       </Box>
 
-      <Box component='section' className='flex flex-col items-center w-100 lg:w-5/12'>
+      <Box component='section' className='flex flex-col items-center w-full lg:w-5/12'>
         <Box
           component='img'
           sx={{

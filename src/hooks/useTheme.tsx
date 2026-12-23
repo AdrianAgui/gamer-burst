@@ -23,7 +23,7 @@ export default function useTheme() {
         })
       },
     }),
-    []
+    [],
   )
 
   const theme = useMemo(
@@ -39,7 +39,7 @@ export default function useTheme() {
           },
         },
       }),
-    [mode]
+    [mode],
   )
 
   return { colorMode, theme }

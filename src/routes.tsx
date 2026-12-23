@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom'
+import { createBrowserRouter } from 'react-router'
 import Detail from './pages/Detail/Detail'
 import Error from './pages/Error/Error'
 import Home from './pages/Home/Home'

@@ -32,6 +32,17 @@ List of any major frameworks/libraries used to bootstrap this project.
 - [![TailwindCSS][tailwind]][tailwind-url]
 - [![ESLint][eslint]][eslint-url]
 
+## Getting Started
+
+Requires Node 24 and [pnpm](https://pnpm.io) 10.
+
+```bash
+pnpm install
+pnpm dev      # http://localhost:4000
+pnpm check    # format, lint and types
+pnpm build
+```
+
 <!-- CONTACT -->
 
 ## Contact

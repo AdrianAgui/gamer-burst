@@ -1,6 +1,7 @@
 import { AppBar, Box, Toolbar } from '@mui/material'
 import Drawer from '../Drawer/Drawer'
 import Logo from '../Logo/Logo'
+import Searcher from '../Searcher/Searcher'
 import ToggleColorMode from '../ToggleColorMode/ToggleColorMode'
 
 export default function Navbar() {
@@ -8,7 +9,8 @@ export default function Navbar() {
     <AppBar position='fixed'>
       <Toolbar sx={{ justifyContent: 'space-between' }}>
         <Logo />
-        <Box display='flex'>
+        <Searcher />
+        <Box sx={{ display: 'flex' }}>
           <ToggleColorMode />
           <Drawer />
         </Box>

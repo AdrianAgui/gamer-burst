@@ -1,27 +1,24 @@
-import { Tag } from '@/models/game-info.model'
+import { Tag } from '@/models/game.model'
 import LocalOfferIcon from '@mui/icons-material/LocalOffer'
-import { Box, Chip, List, ListItem, Tooltip } from '@mui/material'
+import Chip from '@mui/material/Chip'
+import Tooltip from '@mui/material/Tooltip'
 
 interface Props {
   tags: Tag[]
 }
 
-export default function Tags(props: Props) {
+export default function Tags({ tags }: Props) {
+  if (tags.length === 0) return null
+
   return (
-    <Box component='section' className='mt-10'>
-      <List className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4'>
-        {props.tags &&
-          props.tags.length > 0 &&
-          props.tags.map((tag) => {
-            return (
-              <Tooltip key={tag.slug} title={tag.name} arrow>
-                <ListItem disablePadding>
-                  <Chip icon={<LocalOfferIcon />} label={tag.name} />
-                </ListItem>
-              </Tooltip>
-            )
-          })}
-      </List>
-    </Box>
+    <ul aria-label='Tags' className='mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4'>
+      {tags.map(({ id, name }) => (
+        <li key={id}>
+          <Tooltip title={name} arrow>
+            <Chip icon={<LocalOfferIcon />} label={name} />
+          </Tooltip>
+        </li>
+      ))}
+    </ul>
   )
 }

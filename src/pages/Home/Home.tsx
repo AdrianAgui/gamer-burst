@@ -1,5 +1,6 @@
 import Grid from '@/components/Home/Grid/Grid'
 import { homeLoader } from '@/loaders'
+import Typography from '@mui/material/Typography'
 import { useLoaderData } from 'react-router'
 
 export default function Home() {
@@ -7,9 +8,9 @@ export default function Home() {
 
   return (
     <section>
-      <h1 className='mb-6 text-2xl font-bold tracking-tight sm:text-3xl'>
+      <Typography variant='h1' className='mb-6'>
         {query ? `Results for “${query}”` : 'Popular games'}
-      </h1>
+      </Typography>
       {games.length > 0 ? (
         <Grid games={games} />
       ) : (

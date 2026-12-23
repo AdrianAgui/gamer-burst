@@ -1,4 +1,5 @@
 import Rating from '@mui/material/Rating'
+import Typography from '@mui/material/Typography'
 import Platforms from '../Platforms/Platforms'
 
 interface Props {
@@ -12,7 +13,9 @@ export default function DetailHeader({ name, released, rating, platforms }: Prop
   return (
     <header className='flex flex-col justify-between gap-4 lg:flex-row lg:items-end'>
       <div>
-        <h1 className='text-3xl font-bold tracking-tight text-balance sm:text-4xl'>{name}</h1>
+        <Typography variant='h1' className='text-balance'>
+          {name}
+        </Typography>
         {released && (
           <p className='mt-2 text-muted'>
             Launched in <time dateTime={released}>{new Date(released).toLocaleDateString('es-ES')}</time>

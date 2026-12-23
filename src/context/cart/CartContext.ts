@@ -1,4 +1,4 @@
-import { CartGame } from '@/models/cart.model'
+import { CartGame, CartProduct } from '@/models/cart.model'
 import { createContext } from 'react'
 
 export interface CartContextValue {
@@ -7,7 +7,7 @@ export interface CartContextValue {
   totalAmount: number
   getQuantity: (id: number) => number
   /** Adds, updates or, when the quantity is 0, removes the game. */
-  setQuantity: (game: Omit<CartGame, 'quantity'>, quantity: number) => void
+  setQuantity: (game: CartProduct, quantity: number) => void
   remove: (id: number) => void
 }
 

@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router'
 import App from './App'
+import CatalogSkeleton from './components/Home/CatalogSkeleton/CatalogSkeleton'
 import Loader from './components/Loader/Loader'
 import { detailLoader, homeLoader, notFoundLoader } from './loaders'
 import ErrorPage from './pages/Error/ErrorPage'
@@ -16,13 +17,13 @@ export const router = createBrowserRouter([
         ErrorBoundary: ErrorPage,
         HydrateFallback: Loader,
         children: [
-          { index: true, loader: homeLoader, Component: Home },
+          { index: true, loader: homeLoader, Component: Home, HydrateFallback: CatalogSkeleton },
           {
             path: 'game/:slug/:id',
             loader: detailLoader,
             lazy: { Component: async () => (await import('./pages/Detail/Detail')).default },
           },
-          { path: '*', loader: notFoundLoader },
+          { path: '*', loader: notFoundLoader, Component: ErrorPage },
         ],
       },
     ],

@@ -26,7 +26,7 @@ export default function CartProvider({ children }: Props) {
 
         setGames((current) =>
           current.some(({ id }) => id === game.id)
-            ? current.map((item) => (item.id === game.id ? { ...item, quantity } : item))
+            ? current.map((item) => (item.id === game.id ? { ...game, quantity } : item))
             : [...current, { ...game, quantity }],
         )
       },

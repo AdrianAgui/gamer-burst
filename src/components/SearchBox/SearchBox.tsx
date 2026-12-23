@@ -1,5 +1,5 @@
 import SearchIcon from '@mui/icons-material/Search'
-import TextField from '@mui/material/TextField'
+import InputBase from '@mui/material/InputBase'
 import { ChangeEvent, useEffect, useRef } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router'
 
@@ -36,17 +36,21 @@ export default function SearchBox() {
   }
 
   return (
-    <div role='search' className='flex items-center'>
-      <SearchIcon className='mr-2' />
-      <TextField
+    <div
+      role='search'
+      className='flex h-10 w-full max-w-md min-w-0 items-center rounded-full bg-white/15 px-4 transition-colors focus-within:bg-white/25 focus-within:ring-2 focus-within:ring-white/70 hover:bg-white/20'
+    >
+      <SearchIcon fontSize='small' className='mr-2 shrink-0' />
+      <InputBase
+        type='search'
         inputRef={inputRef}
         defaultValue={query}
         onChange={handleChange}
-        sx={{ input: { color: 'white' } }}
-        slotProps={{ htmlInput: { 'aria-label': 'Search games' } }}
         placeholder='Minecraft, Terraria...'
-        variant='standard'
-        size='small'
+        slotProps={{
+          input: { 'aria-label': 'Search games', className: 'placeholder:text-white! placeholder:opacity-75!' },
+        }}
+        className='w-full text-white'
       />
     </div>
   )

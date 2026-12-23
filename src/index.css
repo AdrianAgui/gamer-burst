@@ -1,18 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;600;700;900&display=swap');
-
 @import 'tailwindcss';
 
-@theme {
-  --font-worksans: 'Work Sans';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: 'Work Sans Variable', Arial, Helvetica, sans-serif;
   --breakpoint-xs: 475px;
+
+  --color-primary: var(--mui-palette-primary-main);
+  --color-accent: var(--mui-palette-secondary-main);
+  --color-surface: var(--mui-palette-background-paper);
+  --color-muted: var(--mui-palette-text-secondary);
+  --color-line: var(--mui-palette-divider);
 }
 
-.units-selector input[type='number'] {
-  width: 30px;
-  text-align: center;
-}
+@layer components {
+  .units-input::-webkit-inner-spin-button,
+  .units-input::-webkit-outer-spin-button {
+    appearance: none;
+  }
 
-.units-selector input[type='number']::-webkit-inner-spin-button,
-.units-selector input[type='number']::-webkit-outer-spin-button {
-  -webkit-appearance: none;
+  .units-input {
+    appearance: textfield;
+  }
 }

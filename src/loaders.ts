@@ -4,7 +4,7 @@ import { LoaderFunctionArgs } from 'react-router'
 
 export async function homeLoader({ request }: LoaderFunctionArgs) {
   const query = new URL(request.url).searchParams.get('q')?.trim() ?? ''
-  return { games: await getGames(query, request.signal) }
+  return { query, games: await getGames(query, request.signal) }
 }
 
 export async function detailLoader({ params, request }: LoaderFunctionArgs) {

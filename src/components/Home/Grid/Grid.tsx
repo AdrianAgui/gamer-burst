@@ -7,9 +7,9 @@ interface Props {
 
 export default function Grid({ games }: Props) {
   return (
-    <ul className='flex flex-wrap justify-center items-center gap-8'>
+    <ul className='grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-5 sm:gap-6'>
       {games.map((game) => (
-        <li key={game.id} className='flex flex-col items-center'>
+        <li key={game.id}>
           <GameCard game={game} />
         </li>
       ))}

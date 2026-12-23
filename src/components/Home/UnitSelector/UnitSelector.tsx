@@ -1,9 +1,8 @@
 import useCart from '@/context/cart/useCart'
 import { CartGame } from '@/models/cart.model'
-import AddCircleIcon from '@mui/icons-material/AddCircle'
-import RemoveCircleIcon from '@mui/icons-material/RemoveCircle'
+import AddIcon from '@mui/icons-material/Add'
+import RemoveIcon from '@mui/icons-material/Remove'
 import IconButton from '@mui/material/IconButton'
-import TextField from '@mui/material/TextField'
 import { ChangeEvent, useState } from 'react'
 
 const MAX_UNITS = 99
@@ -27,33 +26,37 @@ export default function UnitSelector({ game }: Props) {
   }
 
   return (
-    <div className='units-selector flex justify-center items-center gap-2'>
+    <div className='flex items-center rounded-full border border-line'>
       <IconButton
-        color='inherit'
+        size='small'
+        color='primary'
         aria-label={`Remove one ${game.name}`}
         disabled={quantity === 0}
         onClick={() => setQuantity(game, quantity - 1)}
       >
-        <RemoveCircleIcon />
+        <RemoveIcon />
       </IconButton>
 
-      <TextField
+      <input
         type='number'
-        size='small'
+        min={0}
+        max={MAX_UNITS}
         value={draft ?? quantity}
-        slotProps={{ htmlInput: { min: 0, max: MAX_UNITS, 'aria-label': `Units of ${game.name}` } }}
+        aria-label={`Units of ${game.name}`}
         onChange={handleChange}
         onFocus={(event) => event.target.select()}
         onBlur={() => setDraft(null)}
+        className='units-input w-8 rounded text-center font-semibold tabular-nums'
       />
 
       <IconButton
-        color='inherit'
+        size='small'
+        color='primary'
         aria-label={`Add one ${game.name}`}
         disabled={quantity === MAX_UNITS}
         onClick={() => setQuantity(game, quantity + 1)}
       >
-        <AddCircleIcon />
+        <AddIcon />
       </IconButton>
     </div>
   )

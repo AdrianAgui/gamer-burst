@@ -1,74 +1,60 @@
-import useCart from '@/hooks/useCart'
+import useCart from '@/context/cart/useCart'
+import { CartGame } from '@/models/cart.model'
 import AddCircleIcon from '@mui/icons-material/AddCircle'
 import RemoveCircleIcon from '@mui/icons-material/RemoveCircle'
-import { Box, IconButton, TextField } from '@mui/material'
-import { ChangeEvent, useEffect, useState } from 'react'
+import IconButton from '@mui/material/IconButton'
+import TextField from '@mui/material/TextField'
+import { ChangeEvent, useState } from 'react'
+
+const MAX_UNITS = 99
+
 interface Props {
-  id: number
-  name: string
-  price: number
+  game: Omit<CartGame, 'quantity'>
 }
 
-export default function UnitSelector(props: Props) {
-  const [value, setValue] = useState<number | string>('')
-  const { cartContext, get, update } = useCart()
+export default function UnitSelector({ game }: Props) {
+  const { getQuantity, setQuantity } = useCart()
+  const quantity = getQuantity(game.id)
+  // Holds the raw text while the field is being edited, so it can be empty for a moment.
+  const [draft, setDraft] = useState<string | null>(null)
 
-  useEffect(() => {
-    const cartItem = get(props.id)
-    const quantity = cartItem?.quantity ? cartItem.quantity : 0
-    setValue(quantity)
-  }, [cartContext])
+  const handleChange = ({ target }: ChangeEvent<HTMLInputElement>) => {
+    const units = Number(target.value)
+    if (!Number.isInteger(units) || units < 0 || units > MAX_UNITS) return
 
-  const addToCart = () => {
-    const numValue = Number(value)
-    if (numValue < 99) {
-      setValue(numValue + 1)
-      update(props.id, props.name, props.price, numValue + 1)
-    }
-  }
-
-  const removeToCart = () => {
-    const numValue = Number(value)
-    if (numValue > 0) {
-      setValue(numValue - 1)
-      update(props.id, props.name, props.price, numValue - 1)
-    }
-  }
-
-  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    const newValue = +e.target.value
-    if (newValue !== value && newValue >= 0 && newValue <= 99) {
-      setValue(newValue)
-      update(props.id, props.name, props.price, newValue)
-    } else {
-      setValue(value)
-    }
+    setDraft(target.value)
+    if (target.value) setQuantity(game, units)
   }
 
   return (
-    <Box
-      component='div'
-      className='units-selector w-full flex justify-center items-center gap-2 m-0'
-      onClick={(e) => e.preventDefault()}
-    >
-      <IconButton color='inherit' onClick={removeToCart}>
+    <div className='units-selector flex justify-center items-center gap-2'>
+      <IconButton
+        color='inherit'
+        aria-label={`Remove one ${game.name}`}
+        disabled={quantity === 0}
+        onClick={() => setQuantity(game, quantity - 1)}
+      >
         <RemoveCircleIcon />
       </IconButton>
 
       <TextField
-        id='quantity'
         type='number'
         size='small'
-        value={value}
-        slotProps={{ htmlInput: { min: 0, max: 99 } }}
+        value={draft ?? quantity}
+        slotProps={{ htmlInput: { min: 0, max: MAX_UNITS, 'aria-label': `Units of ${game.name}` } }}
         onChange={handleChange}
-        onFocus={() => !value && setValue('')}
-        onBlur={() => !value && setValue('')}
+        onFocus={(event) => event.target.select()}
+        onBlur={() => setDraft(null)}
       />
 
-      <IconButton color='inherit' onClick={addToCart}>
+      <IconButton
+        color='inherit'
+        aria-label={`Add one ${game.name}`}
+        disabled={quantity === MAX_UNITS}
+        onClick={() => setQuantity(game, quantity + 1)}
+      >
         <AddCircleIcon />
       </IconButton>
-    </Box>
+    </div>
   )
 }

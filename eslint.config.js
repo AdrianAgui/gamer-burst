@@ -18,12 +18,5 @@ export default defineConfig([
       prettier,
     ],
     languageOptions: { globals: globals.browser },
-    rules: {
-      // Reported by the new majors on existing code. Pending refactor.
-      'no-useless-assignment': 'warn',
-      'react-hooks/set-state-in-effect': 'warn',
-      'react-hooks/use-memo': 'warn',
-      'react-refresh/only-export-components': 'warn',
-    },
   },
 ])

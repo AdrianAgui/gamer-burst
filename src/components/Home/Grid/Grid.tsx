@@ -5,19 +5,12 @@ interface Props {
   games: Game[]
 }
 
-export default function Grid(props: Props) {
+export default function Grid({ games }: Props) {
   return (
     <ul className='flex flex-wrap justify-center items-center gap-8'>
-      {props.games.map((game) => (
-        <li key={game.slug} className='flex flex-col items-center'>
-          <GameCard
-            id={game.id}
-            name={game.name}
-            slug={game.slug}
-            image={game.background_image}
-            rating={game.rating}
-            price={game.price}
-          />
+      {games.map((game) => (
+        <li key={game.id} className='flex flex-col items-center'>
+          <GameCard game={game} />
         </li>
       ))}
     </ul>

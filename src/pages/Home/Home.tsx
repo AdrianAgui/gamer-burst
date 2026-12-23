@@ -1,23 +1,13 @@
-import Loader from '@/components/Loader/Loader'
-import useFetchGames from '@/hooks/useFetchGames'
-import Grid from '../../components/Home/Grid/Grid'
+import Grid from '@/components/Home/Grid/Grid'
+import { homeLoader } from '@/loaders'
+import { useLoaderData } from 'react-router'
 
 export default function Home() {
-  const { isLoading, error, games } = useFetchGames()
+  const { games } = useLoaderData<typeof homeLoader>()
 
   return (
-    <main className='py-6'>
-      {isLoading ? (
-        <Loader />
-      ) : error ? (
-        <p className='grid place-content-center'>An error occurred while loading the catalog</p>
-      ) : games && games.length > 0 ? (
-        <section>
-          <Grid games={games}></Grid>
-        </section>
-      ) : (
-        <p className='grid place-content-center'>No games have been found</p>
-      )}
-    </main>
+    <section className='py-6'>
+      {games.length > 0 ? <Grid games={games} /> : <p className='text-center'>No games have been found</p>}
+    </section>
   )
 }

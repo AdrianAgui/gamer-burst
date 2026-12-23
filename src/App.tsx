@@ -1,28 +1,15 @@
-import CartContext from '@/context/cart.context'
-import { useContext, useEffect } from 'react'
-import { Outlet } from 'react-router'
+import { Outlet, ScrollRestoration, useNavigation } from 'react-router'
+import Loader from './components/Loader/Loader'
 import Navbar from './components/Navbar/Navbar'
-import { CartContextType } from './context/types'
-import { LocalStorageType } from './utils/constants'
-import { getLocalStorage } from './utils/utils'
 
 export default function App() {
-  const { setCartContext } = useContext(CartContext) as CartContextType
-
-  useEffect(() => {
-    const initCart = getLocalStorage(LocalStorageType.CART)
-      ? getLocalStorage(LocalStorageType.CART)
-      : { totalAmount: 0, games: [] }
-
-    setCartContext(initCart)
-  }, [])
+  const { state } = useNavigation()
 
   return (
     <>
       <Navbar />
-      <main className='mt-[64px]'>
-        <Outlet />
-      </main>
+      <main className='mt-[64px]'>{state === 'loading' ? <Loader /> : <Outlet />}</main>
+      <ScrollRestoration />
     </>
   )
 }

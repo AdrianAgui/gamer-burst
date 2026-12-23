@@ -1,19 +1,20 @@
-import { AppBar, Box, Toolbar } from '@mui/material'
-import Drawer from '../Drawer/Drawer'
+import AppBar from '@mui/material/AppBar'
+import Toolbar from '@mui/material/Toolbar'
+import CartDrawer from '../CartDrawer/CartDrawer'
+import ColorModeToggle from '../ColorModeToggle/ColorModeToggle'
 import Logo from '../Logo/Logo'
-import Searcher from '../Searcher/Searcher'
-import ToggleColorMode from '../ToggleColorMode/ToggleColorMode'
+import SearchBox from '../SearchBox/SearchBox'
 
 export default function Navbar() {
   return (
     <AppBar position='fixed'>
       <Toolbar sx={{ justifyContent: 'space-between' }}>
         <Logo />
-        <Searcher />
-        <Box sx={{ display: 'flex' }}>
-          <ToggleColorMode />
-          <Drawer />
-        </Box>
+        <SearchBox />
+        <div className='flex items-center'>
+          <ColorModeToggle />
+          <CartDrawer />
+        </div>
       </Toolbar>
     </AppBar>
   )
